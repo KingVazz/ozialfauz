@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ozi Alfauz — Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="photo" role="img" aria-label="Foto Ozi">
+  </div>
+
+  
+
+  <div class="spacer"></div>
+
+  <section class="bottom">
+    <div class="logo"><img src="images/ozi-logo.png" alt="Ozi Alfauz"></div>
+    
+    <!-- Ganti href dengan link asli. Urutan tombol = urutan baris <li> -->
+    <ul class="links">
+      <li><a href="https://open.spotify.com/track/2OlN8XwJ2A4YGcoQvFYrE3?si=ng0BVXC8SqyM_SzN_s43Bw&utm_source=copy-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 9.5c3.5-1 7-.7 10 1M7.7 12.8c2.8-.7 5.6-.5 8 .9M8.5 15.8c2.2-.5 4.3-.3 6 .6"/></svg><span>Spotify</span></a></li>
+      <li><a href="https://music.apple.com/id/album/cukup-bagiku/6844957914?i=6844957917" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 18V6.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Apple Music</span></a></li>
+      <li><a href="https://instagram.com/@ozi.alfauz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span>Instagram</span></a></li>
+      <li><a href="https://tiktok.com/@ozi.alfauz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.4 2.4 2 3.9 4.5 4.1"/></svg><span>TikTok</span></a></li>
+      <li><a href="https://youtube.com/@ozi.alfauz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg><span>YouTube</span></a></li>
+      <li><a class="mail" href="mailto:alfauzi.komdan@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>Email</span></a></li>
+    </ul>
+    <p class="foot">© Ozi Alfauz</p>
+  </section>
+</main>
+<div id="gate">
+  <img id="gateLogo" alt="Ozi Alfauz">
+  <button id="enter" type="button" aria-label="Buka halaman">
+    <span class="knob"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <span class="label">Open</span>
+  </button>
+  <small></small>
+</div>
+<div id="intro" aria-hidden="true">
+  <video id="introVideo" muted playsinline preload="auto" src="media/ozi-intro.mp4"></video>
+</div>
+<button id="sound" type="button" aria-label="Putar atau matikan lagu">
+  <svg class="off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+  <svg class="on" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9c1.3 1.7 1.3 4.3 0 6M18.8 6.8c2.4 3 2.4 7.4 0 10.4"/></svg>
+</button>
+<audio id="song" loop preload="auto" src="media/ozi-song.mp3"></audio>
+<script src="script.js"></script>
+</body>
+</html>
