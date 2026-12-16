@@ -2,7 +2,7 @@
   var intro=document.getElementById('intro'), vid=document.getElementById('introVideo'),
       song=document.getElementById('song'), btn=document.getElementById('sound'),
       gate=document.getElementById('gate'), enterBtn=document.getElementById('enter'),
-      userMuted=false, closed=false, armed=false, priming=false, fallback=null,
+      userMuted=false, closed=false, armed=false, priming=false, fallback=null, resumeAfter=false,
       reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   song.volume=.85;
 
@@ -11,6 +11,7 @@
   /* Lagu HANYA boleh mulai setelah video selesai (closed = true) */
   function startMusic(){
     if(!closed || userMuted) return;
+    if(document.hidden){ resumeAfter=true; return; } /* tab sedang tidak dilihat: tunda sampai kembali */
     if(priming){ setTimeout(startMusic,150); return; }
     var pr=song.play();
     if(pr&&pr.then){ pr.then(ui).catch(function(){ ui(); armGesture(); }); } else ui();
@@ -65,5 +66,17 @@
       fallback=setTimeout(closeIntro,((vid.duration||3)-vid.currentTime+1.5)*1000);
     },{once:true});
   }
+  /* Jeda lagu saat pengunjung keluar dari halaman/browser, lanjut saat kembali */
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){
+      resumeAfter=!song.paused;
+      if(resumeAfter) song.pause();
+    } else if(resumeAfter && closed && !userMuted){
+      resumeAfter=false;
+      var r=song.play(); if(r&&r.catch) r.catch(armGesture);
+    }
+  });
+  window.addEventListener('pagehide',function(){ if(!song.paused) song.pause(); });
+
   enterBtn.addEventListener('click',enter);
 })();
