@@ -121,3 +121,9 @@ body.show #sound{opacity:1}
 @media (prefers-reduced-motion:reduce){.bottom .logo,.links li,.foot,#sound{opacity:1;transform:none;animation:none!important;transition:none}}
 /* Bagian bawah kolom: warna solid yang sama dengan ujung fade foto */
 .wrap{background:var(--ink)}
+
+/* Tombol: blur konsisten (animasi dipasang di tombol itu sendiri, bukan di pembungkusnya) */
+.links li{opacity:1;transform:none;animation:none!important}
+.links a{opacity:0;backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15)}
+body.show .links a{opacity:1;animation:reveal 1.8s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0) * 170ms + 400ms)}
+@media (prefers-reduced-motion:reduce){.links a{opacity:1;animation:none!important}}
